@@ -1,0 +1,1 @@
+{ "id": "everywhere", "matches": ["http://*/*", "https://*/*"], "kind": "button", "config": { "text": "Everywhere" } }

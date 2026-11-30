@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Extension Starter Kit",
+  "description": "Adds features to websites. Built with the Browser Extension Starter Kit for Coding Agents.",
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.bundle.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": ["scripting", "storage", "tabs"]
+}

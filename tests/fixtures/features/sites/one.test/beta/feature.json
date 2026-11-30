@@ -1,0 +1,1 @@
+{ "id": "beta", "matches": ["https://*.one.test/*"], "kind": "style", "runAt": "document_start", "config": { "css": "body { color: red; }" } }

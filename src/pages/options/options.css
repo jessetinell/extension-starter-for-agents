@@ -1,0 +1,6 @@
+main { max-width: 560px; margin: 0 auto; padding: 32px 20px; display: grid; gap: 12px; }
+h1 { font-size: 20px; }
+label { display: inline-flex; align-items: center; gap: 8px; }
+.matches { font-size: 12px; margin: 2px 0 0 24px; }
+.controls { display: flex; flex-wrap: wrap; gap: 16px; margin: 8px 0 0 24px; }
+[role='alert'] { color: #b91c1c; }

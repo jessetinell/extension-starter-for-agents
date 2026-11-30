@@ -1,0 +1,9 @@
+{
+  "id": "calm-page",
+  "matches": ["https://*.example.com/*"],
+  "kind": "style",
+  "runAt": "document_start",
+  "config": {
+    "css": "html, body { background: #f4f1ea !important; }\nbody { font-family: Georgia, 'Times New Roman', serif !important; }"
+  }
+}

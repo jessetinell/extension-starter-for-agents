@@ -1,0 +1,10 @@
+{
+  "id": "hello",
+  "matches": ["https://*.example.com/*"],
+  "kind": "button",
+  "config": {
+    "text": "Hello from your extension",
+    "color": "#4f46e5",
+    "position": "bottom-right"
+  }
+}

@@ -1,0 +1,1 @@
+{ "id": "alpha", "matches": ["https://*.one.test/*"], "paths": ["/profile/*"], "kind": "module", "entry": "./feature.ts", "config": { "label": "first" } }

@@ -1,0 +1,12 @@
+/* Shared by extension pages. Follows the browser's light or dark theme. */
+:root { color-scheme: light dark; font: 14px/1.45 system-ui, sans-serif; }
+body { margin: 0; color: CanvasText; background: Canvas; }
+h1 { margin: 0; font-size: 15px; }
+p { margin: 0; }
+.muted { color: color-mix(in srgb, CanvasText 60%, Canvas); }
+.list { margin: 0; padding: 0; list-style: none; }
+.list > li { padding: 10px 0; border-top: 1px solid color-mix(in srgb, CanvasText 14%, Canvas); }
+.status { font-size: 12px; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, CanvasText 10%, Canvas); }
+.status[data-status='mounted'] { color: #fff; background: #15803d; }
+.status[data-status='error'] { color: #fff; background: #b91c1c; }
+button, input[type='text'] { font: inherit; }

@@ -1,0 +1,9 @@
+{
+  "id": "reading-time",
+  "matches": ["https://*.example.com/*"],
+  "kind": "module",
+  "entry": "./feature.ts",
+  "config": {
+    "wordsPerMinute": 220
+  }
+}
