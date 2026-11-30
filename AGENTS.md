@@ -16,7 +16,10 @@ installed in their browser. Do the work first, then ask for the one manual step.
    npm install
    ```
 
-2. Set `name` in `package.json`, and `name` and `description` in `src/manifest.json`.
+2. Make it theirs: set `name` in `package.json`, and `name` and `description` in
+   `src/manifest.json`. Replace `README.md` with a few lines about this extension and delete
+   `CHANGELOG.md`; both describe the kit. Leave `starterKit` in `package.json` alone: it
+   records the kit version the project was made from.
 3. Build what they asked for (see "Adding a feature").
    - "Hello world" with no website named: the `hello` feature on example.com already is
      one. Change its `text` in `feature.json` so the user sees their own words.
@@ -121,3 +124,74 @@ loop. Change them only when the task is about the machinery, and run `npm run ch
 Tests run in Node with jsdom; no browser is needed. Put a feature's test next to it as
 `feature.test.mjs` (see `src/features/sites/example.com/reading-time/`). A module that
 touches the page should have a test that mounts it, changes the page and disposes it.
+
+## Kit version and updates
+
+A project made from this kit is a copy. `starterKit.version` in `package.json` says which
+kit version it has; a project without that field was made from 0.1.0. The kit's
+[changelog](https://raw.githubusercontent.com/jessetinell/extension-starter-for-agents/main/CHANGELOG.md)
+lists every noteworthy change since, newest first, with what each one is for and how to
+adopt it. Every version is also a git tag, `v<version>`.
+
+**When to look.** Fetch the changelog when the user asks about updates, before you patch a
+bug in kit-owned files (it may already be fixed), and when you start work and the last
+look was more than 30 days ago. The last look is `starterKit.checked`, or the day the
+project was created when that is missing. After looking, set `starterKit.checked` to
+today's date. If you are offline, skip it and carry on.
+
+**What to do with it.** Compare the changelog with the project's version. If there is
+nothing newer, say nothing. Otherwise tell the user in a few lines what is new and what
+you recommend for this project: fixes are worth taking, features only if the project would
+use them, and a `Breaking` entry has a cost you should name. Update only when they say yes.
+
+**How to update.**
+
+1. Get the kit at the target version and at the project's version:
+   `git clone --depth 1 --branch v<version> <starterKit.repository> <temp folder>`, once each.
+2. For each kit-owned path, compare the project's copy with the kit at the project's
+   version. Unchanged: replace it with the new version. Changed by the project: merge by
+   hand and keep what the project changed it for.
+3. Follow the `Apply` notes of every entry you are adopting. They cover project-owned files.
+4. Match `scripts` and `devDependencies` in `package.json` to the kit and set
+   `starterKit.version`. Run `npm install`, `npm run check` and `npm run build`.
+5. Tell the user which version the project is on now and what changed for them.
+
+| Kit-owned: updates replace these | Project-owned: updates never overwrite these |
+| --- | --- |
+| `tooling/`, `src/runtime/`, `tests/` | `src/features/`, `src/pages/`, `src/public/` |
+| `src/background/dev-reload.ts`, `src/background/feature-settings.ts` | `src/background/index.ts`, `src/manifest.json` |
+| `src/shared/protocol.ts`, `src/shared/build.d.ts` | `src/shared/h.ts`, `src/shared/page.css` |
+| `tsconfig.json`, `CLAUDE.md`, `.github/workflows/check.yml` | `README.md`, `LICENSE`, the rest of `package.json` |
+| `AGENTS.md`, except "Project notes" | "Project notes" in `AGENTS.md` |
+
+Rules that belong to one project go under a `## Project notes` heading at the end of this
+file. Updates keep that section and replace everything above it.
+
+## Maintaining the kit
+
+This section applies only in the kit's own repository, where `name` in `package.json` is
+`extension-starter-for-agents`. Projects made from the kit ignore it.
+
+Other people's agents decide from `CHANGELOG.md` alone whether an update matters to them,
+so it has to be complete and exact. Whenever a change is noteworthy, do all of this in the
+same commit:
+
+1. Add an entry at the top of `CHANGELOG.md`, in the format described there.
+2. Raise `starterKit.version` in `package.json`. `npm test` fails when it differs from the
+   newest changelog entry.
+3. After committing, tag it `v<version>` and push the tag.
+
+Noteworthy means a project made from an older version would behave differently, or its
+agent should act differently, after adopting the change: anything in kit-owned files that
+changes behavior, the feature contract, the `feature.json` format, commands and settings,
+what the build writes, and instructions in this file. Typo fixes, wording, refactors with
+no change in behavior and edits to the example features are not; they need no entry and no
+new version.
+
+Versions follow semver, read from a project's point of view:
+
+- **Patch**: a fix. Kit-owned files can be replaced and nothing else changes.
+- **Minor**: something new. Kit-owned files can be replaced; using the new thing is optional.
+- **Breaking**: project-owned files must change. Label the entry `Breaking` and write
+  `Apply` steps exact enough to follow without reading the diff. This is a major version,
+  or a minor one while the kit is below 1.0.

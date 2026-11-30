@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "description": "Browser extension starter kit for coding agents: every build reports whether the browser mounted it.",
   "license": "MIT",
+  "starterKit": {
+    "version": "0.2.0",
+    "repository": "https://github.com/jessetinell/extension-starter-for-agents"
+  },
   "private": true,
   "type": "module",
   "engines": {

@@ -96,6 +96,13 @@ npm run release       # Production build in dist/ and a zip in zip/
 
 Release builds contain no reload listener, no localhost permission and no source maps.
 
+## Updates
+
+A project made from the kit is a copy, so it updates by choice. The kit is versioned, and
+[`CHANGELOG.md`](CHANGELOG.md) lists every noteworthy change with how to adopt it. Ask your
+agent "is there a kit update worth taking?" and it compares your version with the log;
+`AGENTS.md` tells it how.
+
 ## License
 
 MIT
